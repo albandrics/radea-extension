@@ -1,0 +1,72 @@
+.aig-banner {
+  direction: rtl;
+  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  background: #111a2c;
+  border: 1px solid #2dd4bf;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 10px auto;
+  max-width: 720px;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  position: relative;
+}
+.aig-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.aig-banner-icon {
+  color: #2dd4bf;
+  font-size: 16px;
+}
+.aig-banner-title {
+  color: #e7ecf5;
+  font-weight: 600;
+  font-size: 14px;
+}
+.aig-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.aig-chip {
+  background: #0f3d38;
+  color: #2dd4bf;
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-family: monospace;
+}
+.aig-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.aig-btn {
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-family: inherit;
+  font-weight: 500;
+}
+.aig-btn-primary {
+  background: #2dd4bf;
+  color: #04211e;
+}
+.aig-btn-ghost {
+  background: transparent;
+  border: 1px solid #3a4a63;
+  color: #c3ccdb;
+}
+.aig-btn-cancel {
+  background: transparent;
+  color: #8b96ac;
+}
+.aig-btn:hover {
+  opacity: 0.88;
+}

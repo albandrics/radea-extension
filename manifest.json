@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "بوابة الحماية \u2014 AI Data Guardrail",
+  "short_name": "بوابة الحماية",
+  "version": "0.1.0",
+  "description": "يكشف البيانات الحساسة (هوية، جوال، آيبان، مفاتيح API) ويعتّمها قبل إرسالها إلى ChatGPT",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["detector.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
