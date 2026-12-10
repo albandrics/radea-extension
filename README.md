@@ -1,60 +1,27 @@
-# بوابة الحماية — إضافة Chrome (MVP v0.1)
+# Radea | رادع
 
-إضافة حقيقية تعمل داخل `chat.openai.com` و `chatgpt.com`، تكشف البيانات الحساسة في رسالتك وتوقف الإرسال حتى تختار: تعتيم تلقائي، إرسال كما هو (مسجَّل)، أو إلغاء.
+**AI Data Privacy Guardrail — Chrome Extension MVP**
 
-هذا الإصدار **بدون سيرفر خلفي** — كل شيء (الكشف، التعتيم، السجل) يعمل محلياً داخل المتصفح عبر `chrome.storage.local`.
+Radea is a browser extension prototype designed to help users avoid accidentally sharing sensitive information in ChatGPT prompts.
 
----
+## Features
 
-## طريقة التشغيل (تحميل غير مُعبّأ)
+- Pattern-based detection of Saudi national IDs, phone numbers, IBANs, email addresses and common API key formats.
+- Pre-send warning with options to redact, proceed or cancel.
+- Local event storage using Chrome Storage.
+- No backend required.
 
-1. افتح Chrome واذهب إلى `chrome://extensions`
-2. فعّل **وضع المطوّر (Developer mode)** من الزاوية العلوية اليمنى
-3. اضغط **تحميل غير مُعبأة (Load unpacked)**
-4. اختر مجلد `extension` (هذا المجلد نفسه)
-5. افتح `chatgpt.com` وسجّل الدخول، ثم جرّب تكتب رسالة فيها بيانات حساسة، مثل:
+## Technology
 
-```
-اسم العميل: عبدالله الشمري
-رقم الهوية: 1023456789
-جواله: 0512345678
-رقم الآيبان: SA0380000000608010167519
-```
+JavaScript, HTML, CSS, Chrome Extension Manifest V3, regular expressions and Chrome Storage API.
 
-اضغط إرسال — لازم يظهر لك بانر التنبيه قبل ما تخرج الرسالة.
+## Local setup
 
----
+1. Download or clone this repository.
+2. Open `chrome://extensions` in Chrome and enable Developer mode.
+3. Choose Load unpacked and select the repository folder.
+4. Test using synthetic data only on ChatGPT.
 
-## ما تكشفه النسخة الحالية
+## Limitations
 
-- رقم هوية وطنية / إقامة (نمط 10 أرقام يبدأ بـ 1 أو 2)
-- رقم جوال سعودي
-- آيبان سعودي (SA + 22 رقم)
-- مفاتيح API شائعة (sk-, pk-, AKIA...)
-- بريد إلكتروني
-- أسماء أشخاص (بشكل مبسّط جداً — فقط عند وجود كلمة دالة مثل "اسم العميل:" أو "السيد")
-
----
-
-## حدود هذا الـ MVP (مهم توضيحها بصدق)
-
-هذي نسخة أولى حقيقية تشتغل، لكنها ليست جاهزة للإنتاج بعد:
-
-| القيد | التأثير |
-|---|---|
-| **الكشف يعتمد على Regex فقط** | لا يوجد NER عربي حقيقي بعد — أسماء بدون كلمة دالة صريحة لن تُكتشف، واحتمال false positives/negatives أعلى من نموذج مدرّب |
-| **الاعتماد على بنية DOM لـ ChatGPT** | OpenAI تغيّر واجهتها بين فترة وأخرى، فمحدّدات العناصر (selectors) في `content.js` قد تحتاج تحديث دوري |
-| **لا يوجد سجل مركزي** | كل الأحداث محفوظة محلياً في متصفح كل موظف فقط — لا تقارير امتثال حقيقية تصل لمسؤول الأمن، هذا يحتاج Backend |
-| **متصفح واحد فقط** | يغطي Chrome على chatgpt.com فقط، لا يغطي تطبيقات سطح المكتب أو أدوات AI أخرى (Copilot، Gemini) أو استدعاءات API المباشرة |
-| **لا إدارة مركزية للسياسات** | كل مستخدم يقدر يعطّل الإضافة بنفسه من الـ popup — يحتاج Chrome Enterprise Policy لفرضها مركزياً |
-
----
-
-## الخطوة التالية المقترحة
-
-عشان يتحول من MVP تجريبي إلى منتج جاهز للعرض على شركة فعلية:
-
-1. **Backend خفيف** يستقبل سجلات الأحداث (بدون النص الأصلي، فقط الإحصائيات) لتوليد تقرير امتثال PDPL/NCA فعلي
-2. **دمج NER عربي حقيقي** (CAMeL Tools / AraBERT) بدل الاعتماد الكامل على Regex
-3. **Chrome Enterprise Policy** لفرض الإضافة وتعطيل إمكانية إيقافها من قبل الموظف
-4. **توسيع التغطية** لإضافات IDE (Copilot) واستدعاءات API المباشرة عبر طبقة شبكة منفصلة
+This is an experimental MVP, not a production security control. Detection is pattern-based and may miss sensitive information or produce false positives. Integration depends on ChatGPT's changing page structure. Logs are local, and centralized policy enforcement and compliance reporting are not implemented. Runtime behavior needs further testing.
